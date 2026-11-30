@@ -1,0 +1,14 @@
+[project]
+name = "ai-assisted-developer-team-erp"
+version = "1.0.0"
+description = "AI Assisted Developer starter project - the team ERP"
+requires-python = ">=3.13"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8", "mypy>=1.18"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "tests"]
+addopts = "-r fEs"
