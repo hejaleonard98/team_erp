@@ -13,6 +13,16 @@ import csv
 
 from pathlib import Path
 
+
+def next_id(rows: list[dict]) -> str:
+    """An id nothing has yet: one more than the biggest number in use, as text."""
+    id = 0
+    for row in rows:
+        if row["id"] > id:
+            id = row["id"]
+    return str(id+1)
+
+
 def read_table(path: Path) -> list[dict[str, str]]:
     """The records in the file at path. No file yet means no records, which is not an error.
 
@@ -25,8 +35,6 @@ def read_table(path: Path) -> list[dict[str, str]]:
             data.append(line)
     return data
 
-fields = ["id", "title", "price", "date"]
-rows = [{"id":1, "title": "Starter kit","price":120,"date":"2026-01-14"}]
 
 def write_table(path: Path, rows: list[dict[str, str]], fields: list[str]) -> None:
     """Write the records to the file at path: a header row of the field names, then every row.
@@ -43,31 +51,34 @@ def write_table(path: Path, rows: list[dict[str, str]], fields: list[str]) -> No
 def find(rows: list[dict], record_id: str) -> dict | None:
     """The record with that id, or None when there is none."""
     for row in rows:
-        if row["id"] == record_id:
+        if row["id"] == int(record_id):
             return row
     return None
 
 
 def add(rows: list[dict], record: dict) -> list[dict]:
     """Put one record into the rows and give the rows back."""
-    id = 0
-    for row in rows:
-        if row["id"] > id:
-            id = row["id"]
-            #################################################### TBD
+
+    record["id"] = int(next_id(rows))
+    rows.append(record)
     return rows
 
 
 def remove(rows: list[dict], record_id: str) -> list[dict]:
     """Take the record with that id out of the rows. An id that is not there changes nothing."""
-    return rows
-
+    for row in rows:
+        if int(record_id) == row["id"]:
+            rows.remove(row)
+            return rows
+        else:
+            return rows
 
 def update(rows: list[dict], record_id: str, changes: dict) -> list[dict]:
     """Put the changed fields into the record with that id. Fields not in changes stay as they were."""
-    return rows
+    for row in rows:
+            if int(record_id) == row["id"]:
+                row.update(changes)
+                return rows
+            else:
+                return rows
 
-
-def next_id(rows: list[dict]) -> str:
-    """An id nothing has yet: one more than the biggest number in use, as text."""
-    return ""
