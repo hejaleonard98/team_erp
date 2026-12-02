@@ -24,20 +24,6 @@ def load() -> list[dict]:
 
     return data_manager.read_table(PATH)
 
-    # try:
-    #     with open(PATH, "r", encoding="utf-8", newline="") as file:
-    #         reader = csv.DictReader(file)
-    #         records = list(reader)
-    #         return records
-
-    # except FileNotFoundError:
-    #     print(" the file not found! ")
-    #     return []
-
-
-# records = load()       # jeno
-# for record in records:
-#     print(f" {record["id"]} {record["name"]} {record["year_of_birth"]}")         # jeno
 
 
 ### ok ################################################################################
@@ -46,10 +32,7 @@ def save(records: list[dict]) -> None:
 
     data_manager.write_table(PATH, records, FIELDS)
 
-    # with open(PATH, "w", encoding="utf-8", newline="") as file:
-    #     writer = csv.DictWriter(file, fieldnames=FIELDS)
-    #     writer.writeheader()
-    #     writer.writerows(records)
+
 
 
 ### ok ################################################################################
@@ -59,7 +42,7 @@ def show(records: list[dict]) -> None:
     for record in records:  # jeno
         print(
             f" {record['id']:<3} {record['name']:<12} {record['year_of_birth']:>10}"
-        )  # jeno
+        )  
 
     return None
 
@@ -72,7 +55,7 @@ def add(records: list[dict], record: dict) -> list[dict]:
     return records
 
 
-# add(records, record)
+
 
 
 ###################################################################################
