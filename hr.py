@@ -20,16 +20,22 @@ FIELDS = ["id", "name", "year_of_birth"]
 def load() -> list[dict]:
     """The people as they were left."""
     
-    try:
-        with open(PATH, "r", encoding="utf-8", newline="") as file:
-            reader = csv.DictReader(file)
-            records = list(reader)
-            return records
-    except FileNotFoundError:
-        print(" the file not found! ")
-        return []
+    return data_manager.read_table(PATH)
 
-records = load()       # jeno
+
+
+    # try:
+    #     with open(PATH, "r", encoding="utf-8", newline="") as file:
+    #         reader = csv.DictReader(file)
+    #         records = list(reader)
+    #         return records
+        
+    # except FileNotFoundError:
+    #     print(" the file not found! ")
+    #     return []
+    
+
+# records = load()       # jeno
 # for record in records:
 #     print(f" {record["id"]} {record["name"]} {record["year_of_birth"]}")         # jeno
 
@@ -39,10 +45,13 @@ records = load()       # jeno
 def save(records: list[dict]) -> None:
     """Write the people back."""
 
-    with open(PATH, "w", encoding="utf-8", newline="") as file:
-        writer = csv.DictWriter(file, fieldnames=FIELDS)
-        writer.writeheader()
-        writer.writerows(records)
+    data_manager.write_table(PATH, records, FIELDS)
+
+
+    # with open(PATH, "w", encoding="utf-8", newline="") as file:
+    #     writer = csv.DictWriter(file, fieldnames=FIELDS)
+    #     writer.writeheader()
+    #     writer.writerows(records)
 
     
 
@@ -50,8 +59,8 @@ def save(records: list[dict]) -> None:
 def show(records: list[dict]) -> None:
     """The people as a table."""
 
-    for record in records:                                                          # jeno
-        print(f" {record["id"]} {record["name"]} {record["year_of_birth"]}")        # jeno
+    for record in records:                                                                    # jeno
+        print(f" {record["id"]:<3} {record["name"]:<12} {record["year_of_birth"]:>10}")        # jeno
     
     
     return None
