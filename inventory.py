@@ -75,4 +75,3 @@ def not_expired(records: list[dict], year: int) -> list[dict]:
 def report(records: list[dict]) -> None:
     """What is still good in a year somebody names."""
     print(not_expired(records, input("Year: ")))
-    return None
