@@ -22,8 +22,10 @@ FIELDS = ["id", "name", "year_of_birth"]
 def load() -> list[dict]:
     """The people as they were left."""
 
-    return data_manager.read_table(PATH)
-
+    hr = data_manager.read_table(PATH)
+    if hr is not None:
+        return hr
+    return []
 
 
 ### ok ################################################################################
@@ -33,16 +35,12 @@ def save(records: list[dict]) -> None:
     data_manager.write_table(PATH, records, FIELDS)
 
 
-
-
 ### ok ################################################################################
 def show(records: list[dict]) -> None:
     """The people as a table."""
 
     for record in records:  # jeno
-        print(
-            f" {record['id']:<3} {record['name']:<12} {record['year_of_birth']:>10}"
-        )  
+        print(f" {record['id']:<3} {record['name']:<12} {record['year_of_birth']:>10}")
 
     return None
 
@@ -53,9 +51,6 @@ def add(records: list[dict], record: dict) -> list[dict]:
 
     records.append(record)
     return records
-
-
-
 
 
 ###################################################################################

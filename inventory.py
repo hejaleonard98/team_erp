@@ -19,7 +19,10 @@ FIELDS = ["id", "name", "manufacturer", "year_of_purchase", "durability"]
 
 def load() -> list[dict]:
     """The inventory as it was left."""
-    return data_manager.read_table(PATH)
+    invnetory = data_manager.read_table(PATH)
+    if invnetory is not None:
+        return invnetory
+    return []
 
 
 def save(records: list[dict]) -> None:
@@ -74,5 +77,5 @@ def not_expired(records: list[dict], year: int) -> list[dict]:
 
 def report(records: list[dict]) -> None:
     """What is still good in a year somebody names."""
-    print(not_expired(records, input("Year: ")))
+    print(not_expired(records, int(input("Year: "))))
     return None
