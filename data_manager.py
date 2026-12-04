@@ -9,11 +9,10 @@ department opens a file of its own: the only `open(` in the program are the two 
 Build this first. Nothing else in the program works until it does, and `tests/test_data_manager.py`
 says exactly what each of these has to do.
 """
+
 import csv
 
 from pathlib import Path
-
-
 
 
 def read_table(path: Path) -> list[dict[str, str]] | None:
@@ -48,7 +47,6 @@ def write_table(path: Path, rows: list[dict[str, str]], fields: list[str]) -> No
             writer.writerows(rows)
     except FileNotFoundError as error:
         print("FileNotFoundError: {error}")
-        return []
     return None
 
 
@@ -57,7 +55,7 @@ def find(rows: list[dict], record_id: str) -> dict | None:
     for row in rows:
         if int(row["id"]) == int(record_id):
             return row
-        
+
     print("No row with this ID")
     return None
 
@@ -77,14 +75,16 @@ def remove(rows: list[dict], record_id: str) -> list[dict]:
             return rows
     return rows
 
+
 def update(rows: list[dict], record_id: str, changes: dict) -> list[dict]:
     """Put the changed fields into the record with that id. Fields not in changes stay as they were."""
     for row in rows:
-            if int(record_id) == int(row["id"]):
-                row.update(changes)
-                return rows
-            else:
-                return rows
+        if int(record_id) == int(row["id"]):
+            row.update(changes)
+            return rows
+        else:
+            return rows
+    return []
 
 
 def next_id(rows: list[dict]) -> str:
@@ -93,4 +93,4 @@ def next_id(rows: list[dict]) -> str:
     for row in rows:
         if int(row["id"]) > int(id):
             id = int(row["id"])
-    return str(id+1)
+    return str(id + 1)
